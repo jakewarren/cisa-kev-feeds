@@ -2,7 +2,7 @@ name: Update feeds
 
 on:
   schedule:
-    - cron: "17 12-23 * * *" # CISA publishes between about 12:00 and 22:30 UTC
+    - cron: "17 12-23 * * *" # CISA publishes between about 12:00 and 22:30 UTC; minute 17 avoids GitHub's busy start of the hour
   workflow_dispatch:
 
 permissions:
