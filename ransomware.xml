@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>CISA KEV: Known Ransomware Use</title>
+    <link>https://www.cisa.gov/known-exploited-vulnerabilities-catalog</link>
+    <description>Vulnerabilities in CISA's KEV catalog known to be used in ransomware campaigns</description>
+    <item>
+      <title>CVE-2025-54309: CrushFTP Unprotected Alternate Channel Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2025-54309</link>
+      <guid isPermaLink="false">ransomware:CVE-2025-54309</guid>
+      <pubDate>Tue, 15 Dec 2026 17:48:53 GMT</pubDate>
+      <description>&lt;p&gt;CrushFTP contains an unprotected alternate channel vulnerability. When the DMZ proxy feature is not used, mishandles AS2 validation and consequently allows remote attackers to obtain admin access via HTTPS.&lt;/p&gt;&lt;p&gt;Vendor/product: CrushFTP CrushFTP&lt;br&gt;Added to KEV: 2025-07-22&lt;br&gt;Due: 2025-08-12&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://www.crushftp.com/crush11wiki/Wiki.jsp?page=CompromiseJuly2025"&gt;https://www.crushftp.com/crush11wiki/Wiki.jsp?page=CompromiseJuly2025&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2025-54309"&gt;https://nvd.nist.gov/vuln/detail/CVE-2025-54309&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2023-20867: VMware Tools Authentication Bypass Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2023-20867</link>
+      <guid isPermaLink="false">ransomware:CVE-2023-20867</guid>
+      <pubDate>Tue, 15 Dec 2026 17:48:53 GMT</pubDate>
+      <description>&lt;p&gt;VMware Tools contains an authentication bypass vulnerability in the vgauth module. A fully compromised ESXi host can force VMware Tools to fail to authenticate host-to-guest operations, impacting the confidentiality and integrity of the guest virtual machine. An attacker must have root access over ESXi to exploit this vulnerability.&lt;/p&gt;&lt;p&gt;Vendor/product: VMware Tools&lt;br&gt;Added to KEV: 2023-06-23&lt;br&gt;Due: 2023-07-14&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://www.vmware.com/security/advisories/VMSA-2023-0013.html"&gt;https://www.vmware.com/security/advisories/VMSA-2023-0013.html&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2023-20867"&gt;https://nvd.nist.gov/vuln/detail/CVE-2023-20867&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2026-142748: Microsoft .NET Framework Code Injection Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-142748</link>
+      <guid isPermaLink="false">ransomware:CVE-2026-142748</guid>
+      <pubDate>Thu, 10 Dec 2026 20:48:33 GMT</pubDate>
+      <description>&lt;p&gt;Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.&lt;/p&gt;&lt;p&gt;Vendor/product: Microsoft .NET Framework&lt;br&gt;Added to KEV: 2026-12-09&lt;br&gt;Due: 2026-12-12&lt;br&gt;Forensic triage: Yes&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"&gt;https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748&lt;/a&gt;&lt;br&gt;BOD 26-04: &lt;a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"&gt;https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk&lt;/a&gt;&lt;br&gt;Forensics Triage Requirements: &lt;a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"&gt;https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748"&gt;https://nvd.nist.gov/vuln/detail/CVE-2026-142748&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2026-72898: Metabase SQL Injection Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-72898</link>
+      <guid isPermaLink="false">ransomware:CVE-2026-72898</guid>
+      <pubDate>Tue, 08 Dec 2026 17:37:16 GMT</pubDate>
+      <description>&lt;p&gt;Metabase contains a SQL Injection vulnerability that allows an unauthenticated remote attacker to inject arbitrary SQL into the Metabase application database, which can give them administrator access to the instance. From there, the attacker could change the application configuration, steal stored credentials for the connected databases, read any data accessible through those connections, and export data.&lt;/p&gt;&lt;p&gt;Vendor/product: Metabase Metabase&lt;br&gt;Added to KEV: 2026-08-11&lt;br&gt;Due: 2026-08-14&lt;br&gt;Forensic triage: Yes&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://www.metabase.com/blog/security-update"&gt;https://www.metabase.com/blog/security-update&lt;/a&gt;&lt;br&gt;&lt;a href="https://github.com/metabase/metabase/security/advisories/GHSA-vwf4-m7j8-wcjf"&gt;https://github.com/metabase/metabase/security/advisories/GHSA-vwf4-m7j8-wcjf&lt;/a&gt;&lt;br&gt;BOD 26-04: &lt;a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"&gt;https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk&lt;/a&gt;&lt;br&gt;Forensics Triage Requirements: &lt;a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"&gt;https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-72898"&gt;https://nvd.nist.gov/vuln/detail/CVE-2026-72898&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2024-10441: Synology DiskStation Manager (DSM) Improper Encoding or Escaping of Output Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2024-10441</link>
+      <guid isPermaLink="false">ransomware:CVE-2024-10441</guid>
+      <pubDate>Mon, 23 Nov 2026 19:43:55 GMT</pubDate>
+      <description>&lt;p&gt;Synology DSM contains an improper encoding or escaping of output vulnerability in the system plugin daemon in Synology BeeStation OS (BSM) that could allow a remote attacker to execute arbitrary code via unspecified vectors.&lt;/p&gt;&lt;p&gt;Vendor/product: Synology DiskStation Manager (DSM)&lt;br&gt;Added to KEV: 2026-11-18&lt;br&gt;Due: 2026-11-21&lt;br&gt;Forensic triage: Yes&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://www.synology.com/zh-tw/security/advisory/Synology_SA_24_20"&gt;https://www.synology.com/zh-tw/security/advisory/Synology_SA_24_20&lt;/a&gt;&lt;br&gt;BOD 26-04: &lt;a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"&gt;https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk&lt;/a&gt;&lt;br&gt;Forensics Triage Requirements: &lt;a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"&gt;https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2024-10441"&gt;https://nvd.nist.gov/vuln/detail/CVE-2024-10441&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2026-63077: JetBrains TeamCity Deserialization of Untrusted Data Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-63077</link>
+      <guid isPermaLink="false">ransomware:CVE-2026-63077</guid>
+      <pubDate>Wed, 23 Sep 2026 12:51:35 GMT</pubDate>
+      <description>&lt;p&gt;JetBrains TeamCity contains a deserialization of untrusted data vulnerability that could allow unauthenticated remote code execution via the agent polling protocol.&lt;/p&gt;&lt;p&gt;Vendor/product: JetBrains TeamCity&lt;br&gt;Added to KEV: 2026-08-05&lt;br&gt;Due: 2026-08-08&lt;br&gt;Forensic triage: Yes&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://blog.jetbrains.com/teamcity/2026/07/cve-2026-63077/"&gt;https://blog.jetbrains.com/teamcity/2026/07/cve-2026-63077/&lt;/a&gt;&lt;br&gt;&lt;a href="https://www.jetbrains.com/privacy-security/issues-fixed/"&gt;https://www.jetbrains.com/privacy-security/issues-fixed/&lt;/a&gt;&lt;br&gt;BOD 26-04: &lt;a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"&gt;https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk&lt;/a&gt;&lt;br&gt;Forensics Triage Requirements: &lt;a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"&gt;https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-63077"&gt;https://nvd.nist.gov/vuln/detail/CVE-2026-63077&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2026-59310: Broadcom VMware vCenter Path Traversal Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-59310</link>
+      <guid isPermaLink="false">ransomware:CVE-2026-59310</guid>
+      <pubDate>Fri, 11 Sep 2026 15:39:54 GMT</pubDate>
+      <description>&lt;p&gt;Broadcom VMware vCenter contains a path traversal vulnerability which could allow a threat actor with network access to vCenter to execute arbitrary code.&lt;/p&gt;&lt;p&gt;Vendor/product: Broadcom VMware vCenter&lt;br&gt;Added to KEV: 2026-08-18&lt;br&gt;Due: 2026-08-21&lt;br&gt;Forensic triage: Yes&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/38017"&gt;https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/38017&lt;/a&gt;&lt;br&gt;BOD 26-04: &lt;a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"&gt;https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk&lt;/a&gt;&lt;br&gt;Forensics Triage Requirements: &lt;a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"&gt;https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59310"&gt;https://nvd.nist.gov/vuln/detail/CVE-2026-59310&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2026-20316: Cisco Secure Firewall Management Center Use of Hard-coded Password Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-20316</link>
+      <guid isPermaLink="false">ransomware:CVE-2026-20316</guid>
+      <pubDate>Thu, 10 Sep 2026 19:00:05 GMT</pubDate>
+      <description>&lt;p&gt;Cisco Secure Firewall Management Center (FMC) formerly known as Firepower Management Center contains a use of hard-coded password vulnerability that could allow an unauthenticated, remote attacker to log in to an affected device using a low-privileged account to access sensitive data within the impacted systems.&lt;/p&gt;&lt;p&gt;Vendor/product: Cisco Secure Firewall Management Center (FMC)&lt;br&gt;Added to KEV: 2026-07-29&lt;br&gt;Due: 2026-08-01&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-fmc-static-cred-BET3Cjh"&gt;https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-fmc-static-cred-BET3Cjh&lt;/a&gt;&lt;br&gt;BOD 26-04: &lt;a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"&gt;https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk&lt;/a&gt;&lt;br&gt;Forensics Triage Requirements: &lt;a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk"&gt;https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20316"&gt;https://nvd.nist.gov/vuln/detail/CVE-2026-20316&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2022-41352: Synacor Zimbra Collaboration Suite (ZCS) Arbitrary File Upload Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2022-41352</link>
+      <guid isPermaLink="false">ransomware:CVE-2022-41352</guid>
+      <pubDate>Wed, 09 Sep 2026 12:56:45 GMT</pubDate>
+      <description>&lt;p&gt;Synacor Zimbra Collaboration Suite (ZCS) allows an attacker to upload arbitrary files using cpio package to gain incorrect access to any other user accounts.&lt;/p&gt;&lt;p&gt;Vendor/product: Synacor Zimbra Collaboration Suite (ZCS)&lt;br&gt;Added to KEV: 2022-10-20&lt;br&gt;Due: 2022-11-10&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://wiki.zimbra.com/wiki/Security_Center"&gt;https://wiki.zimbra.com/wiki/Security_Center&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2022-41352"&gt;https://nvd.nist.gov/vuln/detail/CVE-2022-41352&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2019-0859: Microsoft Win32k Privilege Escalation Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2019-0859</link>
+      <guid isPermaLink="false">ransomware:CVE-2019-0859</guid>
+      <pubDate>Wed, 09 Sep 2026 12:56:45 GMT</pubDate>
+      <description>&lt;p&gt;Microsoft Win32k fails to properly handle objects in memory causing privilege escalation. Successful exploitation allows an attacker to run code in kernel mode.&lt;/p&gt;&lt;p&gt;Vendor/product: Microsoft Win32k&lt;br&gt;Added to KEV: 2021-11-03&lt;br&gt;Due: 2022-05-03&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2019-0859"&gt;https://nvd.nist.gov/vuln/detail/CVE-2019-0859&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2016-7255: Microsoft Win32k Privilege Escalation Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2016-7255</link>
+      <guid isPermaLink="false">ransomware:CVE-2016-7255</guid>
+      <pubDate>Wed, 09 Sep 2026 12:56:45 GMT</pubDate>
+      <description>&lt;p&gt;Microsoft Win32k kernel-mode driver fails to properly handle objects in memory which allows for privilege escalation. Successful exploitation allows an attacker to run code in kernel mode.&lt;/p&gt;&lt;p&gt;Vendor/product: Microsoft Win32k&lt;br&gt;Added to KEV: 2021-11-03&lt;br&gt;Due: 2022-05-03&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2016-7255"&gt;https://nvd.nist.gov/vuln/detail/CVE-2016-7255&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2025-14733: WatchGuard Firebox Out of Bounds Write Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2025-14733</link>
+      <guid isPermaLink="false">ransomware:CVE-2025-14733</guid>
+      <pubDate>Tue, 08 Sep 2026 18:00:21 GMT</pubDate>
+      <description>&lt;p&gt;WatchGuard Fireware OS iked process contains an out of bounds write vulnerability in the OS iked process. This vulnerability may allow a remote unauthenticated attacker to execute arbitrary code and affects both the mobile user VPN with IKEv2 and the branch office VPN using IKEv2 when configured with a dynamic gateway peer.&lt;/p&gt;&lt;p&gt;Vendor/product: WatchGuard Firebox&lt;br&gt;Added to KEV: 2025-12-19&lt;br&gt;Due: 2025-12-26&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: Check for signs of potential compromise on all internet accessible instances after applying mitigations. For more information please see: &lt;a href="https://www.watchguard.com/wgrd-psirt/advisory/wgsa-2025-00027"&gt;https://www.watchguard.com/wgrd-psirt/advisory/wgsa-2025-00027&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2025-14733"&gt;https://nvd.nist.gov/vuln/detail/CVE-2025-14733&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2022-37969: Microsoft Windows Common Log File System (CLFS) Driver Privilege Escalation Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2022-37969</link>
+      <guid isPermaLink="false">ransomware:CVE-2022-37969</guid>
+      <pubDate>Fri, 04 Sep 2026 16:47:03 GMT</pubDate>
+      <description>&lt;p&gt;Microsoft Windows Common Log File System (CLFS) driver contains an unspecified vulnerability that allows for privilege escalation.&lt;/p&gt;&lt;p&gt;Vendor/product: Microsoft Windows&lt;br&gt;Added to KEV: 2022-09-14&lt;br&gt;Due: 2022-10-05&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2022-37969"&gt;https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2022-37969&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2022-37969"&gt;https://nvd.nist.gov/vuln/detail/CVE-2022-37969&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2016-4117: Adobe Flash Player Arbitrary Code Execution Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2016-4117</link>
+      <guid isPermaLink="false">ransomware:CVE-2016-4117</guid>
+      <pubDate>Fri, 04 Sep 2026 16:47:03 GMT</pubDate>
+      <description>&lt;p&gt;An access of resource using incompatible type vulnerability exists within Adobe Flash Player that allows an attacker to perform remote code execution.&lt;/p&gt;&lt;p&gt;Vendor/product: Adobe Flash Player&lt;br&gt;Added to KEV: 2022-03-03&lt;br&gt;Due: 2022-03-24&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2016-4117"&gt;https://nvd.nist.gov/vuln/detail/CVE-2016-4117&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2021-43226: Microsoft Windows Privilege Escalation Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2021-43226</link>
+      <guid isPermaLink="false">ransomware:CVE-2021-43226</guid>
+      <pubDate>Fri, 21 Aug 2026 11:57:27 GMT</pubDate>
+      <description>&lt;p&gt;Microsoft Windows Common Log File System Driver contains a privilege escalation vulnerability that could allow a local, privileged attacker to bypass certain security mechanisms.&lt;/p&gt;&lt;p&gt;Vendor/product: Microsoft Windows&lt;br&gt;Added to KEV: 2025-10-06&lt;br&gt;Due: 2025-10-27&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-43226"&gt;https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-43226&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2021-43226"&gt;https://nvd.nist.gov/vuln/detail/CVE-2021-43226&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2020-5135: SonicWall SonicOS Buffer Overflow Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2020-5135</link>
+      <guid isPermaLink="false">ransomware:CVE-2020-5135</guid>
+      <pubDate>Fri, 21 Aug 2026 11:57:27 GMT</pubDate>
+      <description>&lt;p&gt;A buffer overflow vulnerability in SonicOS allows a remote attacker to cause Denial of Service (DoS) and potentially execute arbitrary code by sending a malicious request to the firewall.&lt;/p&gt;&lt;p&gt;Vendor/product: SonicWall SonicOS&lt;br&gt;Added to KEV: 2022-03-15&lt;br&gt;Due: 2022-04-05&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2020-5135"&gt;https://nvd.nist.gov/vuln/detail/CVE-2020-5135&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2012-0158: Microsoft MSCOMCTL.OCX Remote Code Execution Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2012-0158</link>
+      <guid isPermaLink="false">ransomware:CVE-2012-0158</guid>
+      <pubDate>Fri, 21 Aug 2026 11:57:27 GMT</pubDate>
+      <description>&lt;p&gt;Microsoft MSCOMCTL.OCX contains an unspecified vulnerability that allows for remote code execution, allowing an attacker to take complete control of an affected system under the context of the current user.&lt;/p&gt;&lt;p&gt;Vendor/product: Microsoft MSCOMCTL.OCX&lt;br&gt;Added to KEV: 2021-11-03&lt;br&gt;Due: 2022-05-03&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2012-0158"&gt;https://nvd.nist.gov/vuln/detail/CVE-2012-0158&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2025-60710: Microsoft Windows Link Following Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2025-60710</link>
+      <guid isPermaLink="false">ransomware:CVE-2025-60710</guid>
+      <pubDate>Fri, 14 Aug 2026 16:34:49 GMT</pubDate>
+      <description>&lt;p&gt;Microsoft Windows contains a link following vulnerability that allows for privilege escalation&lt;/p&gt;&lt;p&gt;Vendor/product: Microsoft Windows&lt;br&gt;Added to KEV: 2026-04-13&lt;br&gt;Due: 2026-04-27&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-60710"&gt;https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-60710&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2025-60710"&gt;https://nvd.nist.gov/vuln/detail/CVE-2025-60710&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2022-21882: Microsoft Win32k Privilege Escalation Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2022-21882</link>
+      <guid isPermaLink="false">ransomware:CVE-2022-21882</guid>
+      <pubDate>Fri, 14 Aug 2026 16:34:49 GMT</pubDate>
+      <description>&lt;p&gt;Microsoft Win32k contains an unspecified vulnerability that allows for privilege escalation.&lt;/p&gt;&lt;p&gt;Vendor/product: Microsoft Win32k&lt;br&gt;Added to KEV: 2022-02-04&lt;br&gt;Due: 2022-02-18&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2022-21882"&gt;https://nvd.nist.gov/vuln/detail/CVE-2022-21882&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2021-4034: Red Hat Polkit Out-of-Bounds Read and Write Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2021-4034</link>
+      <guid isPermaLink="false">ransomware:CVE-2021-4034</guid>
+      <pubDate>Fri, 14 Aug 2026 16:34:49 GMT</pubDate>
+      <description>&lt;p&gt;The Red Hat polkit pkexec utility contains an out-of-bounds read and write vulnerability that allows for privilege escalation with administrative rights.&lt;/p&gt;&lt;p&gt;Vendor/product: Red Hat Polkit&lt;br&gt;Added to KEV: 2022-06-27&lt;br&gt;Due: 2022-07-18&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2021-4034"&gt;https://nvd.nist.gov/vuln/detail/CVE-2021-4034&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2020-29574: CyberoamOS (CROS) SQL Injection Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2020-29574</link>
+      <guid isPermaLink="false">ransomware:CVE-2020-29574</guid>
+      <pubDate>Fri, 14 Aug 2026 16:34:49 GMT</pubDate>
+      <description>&lt;p&gt;CyberoamOS (CROS) contains a SQL injection vulnerability in the WebAdmin that allows an unauthenticated attacker to execute arbitrary SQL statements remotely.&lt;/p&gt;&lt;p&gt;Vendor/product: Sophos CyberoamOS&lt;br&gt;Added to KEV: 2025-02-06&lt;br&gt;Due: 2025-02-27&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://support.sophos.com/support/s/article/KBA-000007526"&gt;https://support.sophos.com/support/s/article/KBA-000007526&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2020-29574"&gt;https://nvd.nist.gov/vuln/detail/CVE-2020-29574&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2020-0968: Microsoft Internet Explorer Scripting Engine Memory Corruption Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2020-0968</link>
+      <guid isPermaLink="false">ransomware:CVE-2020-0968</guid>
+      <pubDate>Fri, 14 Aug 2026 16:34:49 GMT</pubDate>
+      <description>&lt;p&gt;Microsoft Internet Explorer contains a memory corruption vulnerability due to how the Scripting Engine handles objects in memory, leading to remote code execution.&lt;/p&gt;&lt;p&gt;Vendor/product: Microsoft Internet Explorer&lt;br&gt;Added to KEV: 2021-11-03&lt;br&gt;Due: 2022-05-03&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2020-0968"&gt;https://nvd.nist.gov/vuln/detail/CVE-2020-0968&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2020-0618: Microsoft SQL Server Reporting Services Remote Code Execution Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2020-0618</link>
+      <guid isPermaLink="false">ransomware:CVE-2020-0618</guid>
+      <pubDate>Fri, 14 Aug 2026 16:34:49 GMT</pubDate>
+      <description>&lt;p&gt;Microsoft SQL Server Reporting Services contains a deserialization vulnerability when handling page requests incorrectly. An authenticated attacker can exploit this vulnerability to execute code in the context of the Report Server service account.&lt;/p&gt;&lt;p&gt;Vendor/product: Microsoft SQL Server&lt;br&gt;Added to KEV: 2024-09-18&lt;br&gt;Due: 2024-10-09&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2020-0618"&gt;https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2020-0618&lt;/a&gt;&lt;br&gt;&lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2020-0618"&gt;https://nvd.nist.gov/vuln/detail/CVE-2020-0618&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2019-5591: Fortinet FortiOS Default Configuration Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2019-5591</link>
+      <guid isPermaLink="false">ransomware:CVE-2019-5591</guid>
+      <pubDate>Fri, 14 Aug 2026 16:34:49 GMT</pubDate>
+      <description>&lt;p&gt;Fortinet FortiOS contains a default configuration vulnerability that may allow an unauthenticated attacker on the same subnet to intercept sensitive information by impersonating the Lightweight Directory Access Protocol (LDAP) server.&lt;/p&gt;&lt;p&gt;Vendor/product: Fortinet FortiOS&lt;br&gt;Added to KEV: 2021-11-03&lt;br&gt;Due: 2022-05-03&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2019-5591"&gt;https://nvd.nist.gov/vuln/detail/CVE-2019-5591&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CVE-2019-0803: Microsoft Win32k Privilege Escalation Vulnerability</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2019-0803</link>
+      <guid isPermaLink="false">ransomware:CVE-2019-0803</guid>
+      <pubDate>Fri, 14 Aug 2026 16:34:49 GMT</pubDate>
+      <description>&lt;p&gt;Microsoft Win32k contains an unspecified vulnerability due to it failing to properly handle objects in memory causing privilege escalation. Successful exploitation allows an attacker to run code in kernel mode.&lt;/p&gt;&lt;p&gt;Vendor/product: Microsoft Win32k&lt;br&gt;Added to KEV: 2021-11-03&lt;br&gt;Due: 2022-05-03&lt;br&gt;Forensic triage: No&lt;br&gt;Known ransomware use: Known&lt;/p&gt;&lt;p&gt;Notes: &lt;a href="https://nvd.nist.gov/vuln/detail/CVE-2019-0803"&gt;https://nvd.nist.gov/vuln/detail/CVE-2019-0803&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
