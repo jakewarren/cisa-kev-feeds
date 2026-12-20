@@ -87,13 +87,13 @@ Rules:
 - **Feeds mirror CISA's current data.** If CISA turns a flag off or removes an entry, it leaves the
   feed and the state. If the flag comes back, the item returns with a new date, though feed readers
   may hide it because its ID is the same. Edited text updates the existing item.
-- **25 items per feed,** as a constant in the script. Known limit: if one CISA update flags more than
-  25 entries, the rest never appear. The most in one update since June is 12.
+- **25 items per feed,** as a constant in the script. Known limit: if CISA flags more than
+  25 entries between two successful runs, the rest never appear. The most in one update since June is 12.
 - **The starting state uses real flag dates,** taken once from CISA's published history since June.
   Entries flagged before that use `dateAdded`. Dating everything by `dateAdded` would launch the
   ransomware feed with only 7 of the 25 most recently flagged entries.
 - **Bad data stops the run.** If `count` does not match the number of entries, either filter finds
-  nothing, or `state.json` is missing or unreadable, the job fails and the published feeds stay as they were.
+  nothing, a feed would not parse as XML, or `state.json` is missing or unreadable, the job fails and the published feeds stay as they were.
 
 ## What an item looks like
 
@@ -112,7 +112,7 @@ Known ransomware use: Unknown
 References: <links from CISA's notes>
 ```
 
-The unique ID is the CVE ID. `requiredAction` is left out because it is mostly boilerplate.
+The unique ID is the feed name plus the CVE ID, such as `ransomware:CVE-2026-142748`, so that someone who follows both feeds sees the entry in each. `requiredAction` is left out because it is mostly boilerplate.
 
 ## The workflow
 

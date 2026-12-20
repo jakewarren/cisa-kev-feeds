@@ -11,7 +11,7 @@ from email.utils import format_datetime, parsedate_to_datetime
 
 CATALOG_URL = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
 DATA_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
-# shortcut: if one CISA update flags more than this, the extras never appear; raise it if that happens
+# shortcut: if CISA flags more than this between two successful runs, the extras never appear; raise it if that happens
 MAX_ITEMS = 25
 
 FEEDS = {
@@ -60,13 +60,14 @@ def build(catalog, modified, flagged):
             item = ET.SubElement(channel, "item")
             ET.SubElement(item, "title").text = f"{cve}: {v['vulnerabilityName']}"
             ET.SubElement(item, "link").text = f"https://nvd.nist.gov/vuln/detail/{cve}"
-            ET.SubElement(item, "guid", isPermaLink="false").text = cve
+            ET.SubElement(item, "guid", isPermaLink="false").text = f"{name}:{cve}"
             ET.SubElement(item, "pubDate").text = format_datetime(datetime.fromisoformat(date), usegmt=True)
             ET.SubElement(item, "description").text = describe(v)
         ET.indent(rss)
         xml = ET.tostring(rss, encoding="utf-8", xml_declaration=True)
         # ElementTree does not strip control characters that XML forbids
         feeds[name] = re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", xml)
+        ET.fromstring(feeds[name])  # other characters XML forbids (such as U+FFFE) must stop the run, not reach a reader
     return new_flagged, feeds
 
 

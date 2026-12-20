@@ -43,22 +43,22 @@ class BuildTest(unittest.TestCase):
         item = items(feeds["forensic-triage"])[0]
         self.assertEqual(item["title"], "CVE-2026-1000: Acme Widget Flaw")
         self.assertEqual(item["link"], "https://nvd.nist.gov/vuln/detail/CVE-2026-1000")
-        self.assertEqual(item["guid"], "CVE-2026-1000")
+        self.assertEqual(item["guid"], "forensic-triage:CVE-2026-1000")
         self.assertEqual(item["pubDate"], NOW)
 
     def test_late_flagged_entry_is_new_and_others_keep_their_date(self):
         before = {name: {"CVE-2026-1000": OLD_ISO} for name in ("forensic-triage", "ransomware")}
         _, feeds = kev_feeds.build(catalog(vuln(1000), vuln(1001, dateAdded="2021-11-03")), NOW, before)
-        for xml in feeds.values():
+        for name, xml in feeds.items():
             self.assertEqual([(i["guid"], i["pubDate"]) for i in items(xml)],
-                             [("CVE-2026-1001", NOW), ("CVE-2026-1000", "Thu, 17 Dec 2026 10:00:00 GMT")])
+                             [(f"{name}:CVE-2026-1001", NOW), (f"{name}:CVE-2026-1000", "Thu, 17 Dec 2026 10:00:00 GMT")])
 
     def test_feed_stops_at_25_and_scrolled_off_entries_stay_off(self):
         full = catalog(*(vuln(n) for n in range(1000, 1030)))
         flagged, feeds = kev_feeds.build(full, NOW, NONE)
         self.assertEqual(len(flagged["ransomware"]), 30)
         self.assertEqual([i["guid"] for i in items(feeds["ransomware"])],
-                         [f"CVE-2026-{n}" for n in range(1029, 1004, -1)])
+                         [f"ransomware:CVE-2026-{n}" for n in range(1029, 1004, -1)])
         self.assertEqual(kev_feeds.build(full, NOW, flagged), (flagged, feeds))
 
     def test_withdrawn_entry_leaves_feed_and_state(self):
@@ -68,12 +68,17 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(list(flagged["forensic-triage"]), ["CVE-2026-1000"])
         self.assertEqual(len(items(feeds["forensic-triage"])), 1)
         self.assertEqual(len(items(feeds["ransomware"])), 2)
+        withdrawn = next(i for i in items(feeds["ransomware"]) if i["guid"].endswith("CVE-2026-1001"))
+        self.assertIn("Forensic triage: No<br>Known ransomware use: Known<br>", withdrawn["description"])
 
     def test_special_characters_survive(self):
-        v = vuln(1000, vulnerabilityName='A <b> & "c"', shortDescription="x < y & z\x0b")
+        v = vuln(1000, vulnerabilityName='A <b> & "c"', shortDescription="x < y & z\x0b",
+                 vendorProject="<b>Acme</b>", notes="https://example.com/?a=1&b=2")
         item = items(kev_feeds.build(catalog(v), NOW, NONE)[1]["ransomware"])[0]
         self.assertEqual(item["title"], 'CVE-2026-1000: A <b> & "c"')
         self.assertIn("<p>x &lt; y &amp; z</p>", item["description"])
+        self.assertIn("Vendor/product: &lt;b&gt;Acme&lt;/b&gt; Widget<br>", item["description"])
+        self.assertIn('<a href="https://example.com/?a=1&amp;b=2">', item["description"])
 
     def test_reference_links_drop_trailing_punctuation(self):
         text = items(kev_feeds.build(catalog(vuln(1000)), NOW, NONE)[1]["ransomware"])[0]["description"]
@@ -92,6 +97,10 @@ class BuildTest(unittest.TestCase):
             kev_feeds.build(catalog(vuln(1000)) | {"count": 2}, NOW, NONE)
         with self.assertRaises(ValueError):
             kev_feeds.build(catalog(vuln(1000, forensicTriage="No")), NOW, NONE)
+
+    def test_feed_that_would_not_parse_is_refused(self):
+        with self.assertRaises(ET.ParseError):
+            kev_feeds.build(catalog(vuln(1000, shortDescription="x\ufffey")), NOW, NONE)
 
 
 LATER = "Sat, 19 Dec 2026 08:00:00 GMT"
@@ -164,3 +173,9 @@ class MainTest(unittest.TestCase):
         pathlib.Path("state.json").unlink()
         with self.assertRaises(FileNotFoundError):
             self.run_main((catalog(vuln(1000)), LATER))
+
+    def test_missing_feed_file_is_written_again(self):
+        before = self.files()
+        pathlib.Path("ransomware.xml").unlink()
+        self.run_main((catalog(vuln(1000)), NOW))
+        self.assertEqual(self.files(), before)
