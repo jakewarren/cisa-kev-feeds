@@ -109,12 +109,14 @@ class FetchTest(unittest.TestCase):
 
     def test_not_modified(self):
         reply = urllib.error.HTTPError("", 304, "Not Modified", {}, None)
+        self.addCleanup(reply.close)
         with mock.patch("urllib.request.urlopen", side_effect=reply) as urlopen:
             self.assertIsNone(kev_feeds.fetch(NOW))
         self.assertEqual(urlopen.call_args.args[0].get_header("If-modified-since"), NOW)
 
     def test_server_error_and_html_page_are_failures(self):
         reply = urllib.error.HTTPError("", 503, "Unavailable", {}, None)
+        self.addCleanup(reply.close)
         with mock.patch("urllib.request.urlopen", side_effect=reply), self.assertRaises(urllib.error.HTTPError):
             kev_feeds.fetch(None)
         page = Response(gzip.compress(b"<html>Sorry</html>"))
