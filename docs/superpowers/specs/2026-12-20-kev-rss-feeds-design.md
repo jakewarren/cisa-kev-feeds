@@ -93,7 +93,7 @@ Rules:
   Entries flagged before that use `dateAdded`. Dating everything by `dateAdded` would launch the
   ransomware feed with only 7 of the 25 most recently flagged entries.
 - **Bad data stops the run.** If `count` does not match the number of entries, either filter finds
-  nothing, a feed would not parse as XML, or `state.json` is missing or unreadable, the job fails and the published feeds stay as they were.
+  nothing or finds fewer than half the entries it had before, a feed would not parse as XML, or `state.json` is missing or unreadable, the job fails and the published feeds stay as they were.
 
 ## What an item looks like
 

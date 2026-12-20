@@ -42,13 +42,13 @@ def build(catalog, modified, flagged):
     vulns = catalog["vulnerabilities"]
     if catalog["count"] != len(vulns):
         raise ValueError("catalog count does not match its entries")
-    now = parsedate_to_datetime(modified).isoformat()
+    updated = parsedate_to_datetime(modified).isoformat()
     new_flagged, feeds = {}, {}
     for name, feed in FEEDS.items():
         entries = {v["cveID"]: v for v in vulns if v.get(feed["field"]) == feed["value"]}
-        if not entries:
-            raise ValueError(f"no entries flagged for {name}")
-        dates = {cve: flagged[name].get(cve, now) for cve in entries}
+        if not entries or len(entries) < len(flagged[name]) / 2:
+            raise ValueError(f"too few entries flagged for {name}")
+        dates = {cve: flagged[name].get(cve, updated) for cve in entries}
         new_flagged[name] = dates
 
         rss = ET.Element("rss", version="2.0")
@@ -72,9 +72,7 @@ def build(catalog, modified, flagged):
 
 
 def fetch(modified):
-    request = urllib.request.Request(DATA_URL, headers={"Accept-Encoding": "gzip"})
-    if modified:
-        request.add_header("If-Modified-Since", modified)
+    request = urllib.request.Request(DATA_URL, headers={"Accept-Encoding": "gzip", "If-Modified-Since": modified})
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             body = response.read()
@@ -96,14 +94,12 @@ def main():
         return
     catalog, modified = fetched
     flagged, feeds = build(catalog, modified, state["flagged"])
-    files = {f"{name}.xml": xml for name, xml in feeds.items()}
-    changed = flagged != state["flagged"] or any(
-        not pathlib.Path(n).exists() or pathlib.Path(n).read_bytes() != xml for n, xml in files.items())
-    if not changed:
+    files = {pathlib.Path(f"{name}.xml"): xml for name, xml in feeds.items()}
+    if flagged == state["flagged"] and all(path.exists() and path.read_bytes() == xml for path, xml in files.items()):
         print("no feed changes")
         return
-    for name, xml in files.items():
-        pathlib.Path(name).write_bytes(xml)
+    for path, xml in files.items():
+        path.write_bytes(xml)
     state_file.write_text(json.dumps({"last_modified": modified, "flagged": flagged}, indent=2) + "\n")
     print("feeds updated")
 

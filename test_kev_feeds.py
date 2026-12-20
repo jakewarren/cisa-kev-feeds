@@ -12,6 +12,7 @@ from unittest import mock
 import kev_feeds
 
 NOW = "Fri, 18 Dec 2026 19:46:52 GMT"
+OLD_HTTP = "Fri, 18 Dec 2026 00:00:00 GMT"
 NOW_ISO = "2026-12-18T19:46:52+00:00"
 OLD_ISO = "2026-12-17T10:00:00+00:00"
 NONE = {"forensic-triage": {}, "ransomware": {}}
@@ -47,11 +48,11 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(item["pubDate"], NOW)
 
     def test_late_flagged_entry_is_new_and_others_keep_their_date(self):
-        before = {name: {"CVE-2026-1000": OLD_ISO} for name in ("forensic-triage", "ransomware")}
-        _, feeds = kev_feeds.build(catalog(vuln(1000), vuln(1001, dateAdded="2021-11-03")), NOW, before)
+        before = {name: {"CVE-2026-1001": OLD_ISO} for name in ("forensic-triage", "ransomware")}
+        _, feeds = kev_feeds.build(catalog(vuln(1001), vuln(1000, dateAdded="2021-11-03")), NOW, before)
         for name, xml in feeds.items():
             self.assertEqual([(i["guid"], i["pubDate"]) for i in items(xml)],
-                             [(f"{name}:CVE-2026-1001", NOW), (f"{name}:CVE-2026-1000", "Thu, 17 Dec 2026 10:00:00 GMT")])
+                             [(f"{name}:CVE-2026-1000", NOW), (f"{name}:CVE-2026-1001", "Thu, 17 Dec 2026 10:00:00 GMT")])
 
     def test_feed_stops_at_25_and_scrolled_off_entries_stay_off(self):
         full = catalog(*(vuln(n) for n in range(1000, 1030)))
@@ -70,6 +71,12 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(len(items(feeds["ransomware"])), 2)
         withdrawn = next(i for i in items(feeds["ransomware"]) if i["guid"].endswith("CVE-2026-1001"))
         self.assertIn("Forensic triage: No<br>Known ransomware use: Known<br>", withdrawn["description"])
+
+    def test_catalog_missing_most_flags_is_refused(self):
+        before = {name: {f"CVE-2026-{n}": OLD_ISO for n in range(1000, 1004)} for name in NONE}
+        weakened = [vuln(1000)] + [vuln(n, forensicTriage="No") for n in range(1001, 1004)]
+        with self.assertRaises(ValueError):
+            kev_feeds.build(catalog(*weakened), NOW, before)
 
     def test_special_characters_survive(self):
         v = vuln(1000, vulnerabilityName='A <b> & "c"', shortDescription="x < y & z\x0b",
@@ -114,7 +121,7 @@ class FetchTest(unittest.TestCase):
     def test_reads_gzipped_catalog(self):
         body = gzip.compress(json.dumps(catalog(vuln(1000))).encode())
         with mock.patch("urllib.request.urlopen", return_value=Response(body)):
-            self.assertEqual(kev_feeds.fetch(None), (catalog(vuln(1000)), NOW))
+            self.assertEqual(kev_feeds.fetch(LATER), (catalog(vuln(1000)), NOW))
 
     def test_not_modified(self):
         reply = urllib.error.HTTPError("", 304, "Not Modified", {}, None)
@@ -127,10 +134,10 @@ class FetchTest(unittest.TestCase):
         reply = urllib.error.HTTPError("", 503, "Unavailable", {}, None)
         self.addCleanup(reply.close)
         with mock.patch("urllib.request.urlopen", side_effect=reply), self.assertRaises(urllib.error.HTTPError):
-            kev_feeds.fetch(None)
+            kev_feeds.fetch(LATER)
         page = Response(gzip.compress(b"<html>Sorry</html>"))
         with mock.patch("urllib.request.urlopen", return_value=page), self.assertRaises(ValueError):
-            kev_feeds.fetch(None)
+            kev_feeds.fetch(LATER)
 
 
 class MainTest(unittest.TestCase):
@@ -138,7 +145,7 @@ class MainTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.enterContext(contextlib.chdir(folder.name))
-        pathlib.Path("state.json").write_text(json.dumps({"last_modified": None, "flagged": NONE}))
+        pathlib.Path("state.json").write_text(json.dumps({"last_modified": OLD_HTTP, "flagged": NONE}))
         self.run_main((catalog(vuln(1000)), NOW))
 
     def run_main(self, fetched):
@@ -179,3 +186,8 @@ class MainTest(unittest.TestCase):
         pathlib.Path("ransomware.xml").unlink()
         self.run_main((catalog(vuln(1000)), NOW))
         self.assertEqual(self.files(), before)
+
+    def test_change_outside_the_shown_items_is_remembered(self):
+        self.run_main((catalog(*(vuln(n) for n in range(1000, 1030))), LATER))
+        self.run_main((catalog(*(vuln(n) for n in range(1001, 1030))), LATER))
+        self.assertNotIn("CVE-2026-1000", self.files()["state.json"].decode())
