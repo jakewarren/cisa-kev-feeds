@@ -29,13 +29,15 @@ FEEDS = {
 
 
 def describe(v):
-    links = [u.rstrip(".,)") for u in re.findall(r'https?://[^\s;"<>]+', v.get("notes", ""))]
-    refs = "<br>".join(f'<a href="{html.escape(u)}">{html.escape(u)}</a>' for u in links)
+    # one line per part of CISA's notes; escaped first, so a link must stop before an escaped quote or bracket
+    notes = html.escape(re.sub(r"\s*;[\s;]*", "\n", v.get("notes", "").strip(" ;")))
+    notes = re.sub(r"https?://\S+?(?=[.,)]*(?:\s|&quot;|&lt;|&gt;|$))", r'<a href="\g<0>">\g<0></a>', notes)
+    notes = notes.replace("\n", "<br>")
     e = lambda key: html.escape(v.get(key, "Unknown"))
     return (f"<p>{e('shortDescription')}</p><p>Vendor/product: {e('vendorProject')} {e('product')}<br>"
             f"Added to KEV: {e('dateAdded')}<br>Due: {e('dueDate')}<br>"
-            f"Forensic triage: {e('forensicTriage')}<br>Known ransomware use: {e('knownRansomwareCampaignUse')}<br>"
-            f"References: {refs}</p>")
+            f"Forensic triage: {e('forensicTriage')}<br>Known ransomware use: {e('knownRansomwareCampaignUse')}</p>"
+            f"<p>Notes: {notes}</p>")
 
 
 def build(catalog, modified, flagged):

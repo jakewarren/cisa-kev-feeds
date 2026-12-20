@@ -109,7 +109,8 @@ Added to KEV: 2026-12-18
 Due: 2026-12-21
 Forensic triage: Yes
 Known ransomware use: Unknown
-References: <links from CISA's notes>
+
+Notes: <CISA's notes, one part per line, links clickable>
 ```
 
 The unique ID is the feed name plus the CVE ID, such as `ransomware:CVE-2026-142748`, so that someone who follows both feeds sees the entry in each. `requiredAction` is left out because it is mostly boilerplate.

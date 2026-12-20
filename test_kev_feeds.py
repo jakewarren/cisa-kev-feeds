@@ -70,7 +70,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(len(items(feeds["forensic-triage"])), 1)
         self.assertEqual(len(items(feeds["ransomware"])), 2)
         withdrawn = next(i for i in items(feeds["ransomware"]) if i["guid"].endswith("CVE-2026-1001"))
-        self.assertIn("Forensic triage: No<br>Known ransomware use: Known<br>", withdrawn["description"])
+        self.assertIn("Forensic triage: No<br>Known ransomware use: Known</p>", withdrawn["description"])
 
     def test_catalog_missing_most_flags_is_refused(self):
         before = {name: {f"CVE-2026-{n}": OLD_ISO for n in range(1000, 1004)} for name in NONE}
@@ -80,17 +80,21 @@ class BuildTest(unittest.TestCase):
 
     def test_special_characters_survive(self):
         v = vuln(1000, vulnerabilityName='A <b> & "c"', shortDescription="x < y & z\x0b",
-                 vendorProject="<b>Acme</b>", notes="https://example.com/?a=1&b=2")
+                 vendorProject="<b>Acme</b>", notes='Fix <b>now</b>; see "https://example.com/?a=1&b=2"')
         item = items(kev_feeds.build(catalog(v), NOW, NONE)[1]["ransomware"])[0]
         self.assertEqual(item["title"], 'CVE-2026-1000: A <b> & "c"')
         self.assertIn("<p>x &lt; y &amp; z</p>", item["description"])
         self.assertIn("Vendor/product: &lt;b&gt;Acme&lt;/b&gt; Widget<br>", item["description"])
-        self.assertIn('<a href="https://example.com/?a=1&amp;b=2">', item["description"])
+        self.assertIn('Notes: Fix &lt;b&gt;now&lt;/b&gt;<br>see &quot;<a href="https://example.com/?a=1&amp;b=2">'
+                      'https://example.com/?a=1&amp;b=2</a>&quot;</p>', item["description"])
 
-    def test_reference_links_drop_trailing_punctuation(self):
+    def test_notes_are_shown_with_clickable_links(self):
         text = items(kev_feeds.build(catalog(vuln(1000)), NOW, NONE)[1]["ransomware"])[0]["description"]
         for letter in "abc":
             self.assertIn(f'<a href="https://example.com/{letter}">https://example.com/{letter}</a>', text)
+        self.assertIn('<p>Notes: <a href="https://example.com/a">https://example.com/a</a><br>'
+                      '<a href="https://example.com/b">https://example.com/b</a><br>'
+                      'See (<a href="https://example.com/c">https://example.com/c</a>).</p>', text)
 
     def test_optional_fields_can_be_missing(self):
         sparse = vuln(1001)
