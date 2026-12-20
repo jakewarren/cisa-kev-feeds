@@ -1,5 +1,13 @@
+import contextlib
+import gzip
+import io
+import json
+import pathlib
+import tempfile
 import unittest
+import urllib.error
 import xml.etree.ElementTree as ET
+from unittest import mock
 
 import kev_feeds
 
@@ -84,3 +92,73 @@ class BuildTest(unittest.TestCase):
             kev_feeds.build(catalog(vuln(1000)) | {"count": 2}, NOW, NONE)
         with self.assertRaises(ValueError):
             kev_feeds.build(catalog(vuln(1000, forensicTriage="No")), NOW, NONE)
+
+
+LATER = "Sat, 19 Dec 2026 08:00:00 GMT"
+
+
+class Response(io.BytesIO):
+    headers = {"Last-Modified": NOW, "Content-Encoding": "gzip"}
+
+
+class FetchTest(unittest.TestCase):
+    def test_reads_gzipped_catalog(self):
+        body = gzip.compress(json.dumps(catalog(vuln(1000))).encode())
+        with mock.patch("urllib.request.urlopen", return_value=Response(body)):
+            self.assertEqual(kev_feeds.fetch(None), (catalog(vuln(1000)), NOW))
+
+    def test_not_modified(self):
+        reply = urllib.error.HTTPError("", 304, "Not Modified", {}, None)
+        with mock.patch("urllib.request.urlopen", side_effect=reply) as urlopen:
+            self.assertIsNone(kev_feeds.fetch(NOW))
+        self.assertEqual(urlopen.call_args.args[0].get_header("If-modified-since"), NOW)
+
+    def test_server_error_and_html_page_are_failures(self):
+        reply = urllib.error.HTTPError("", 503, "Unavailable", {}, None)
+        with mock.patch("urllib.request.urlopen", side_effect=reply), self.assertRaises(urllib.error.HTTPError):
+            kev_feeds.fetch(None)
+        page = Response(gzip.compress(b"<html>Sorry</html>"))
+        with mock.patch("urllib.request.urlopen", return_value=page), self.assertRaises(ValueError):
+            kev_feeds.fetch(None)
+
+
+class MainTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.enterContext(contextlib.chdir(folder.name))
+        pathlib.Path("state.json").write_text(json.dumps({"last_modified": None, "flagged": NONE}))
+        self.run_main((catalog(vuln(1000)), NOW))
+
+    def run_main(self, fetched):
+        with mock.patch.object(kev_feeds, "fetch", return_value=fetched) as fetch:
+            kev_feeds.main()
+        return fetch
+
+    def files(self):
+        return {p.name: p.read_bytes() for p in pathlib.Path().iterdir()}
+
+    def test_unchanged_data_writes_nothing(self):
+        before = self.files()
+        self.run_main(None).assert_called_once_with(NOW)
+        self.run_main((catalog(vuln(1000), vuln(1001, forensicTriage="No", knownRansomwareCampaignUse="Unknown")), LATER))
+        self.assertEqual(self.files(), before)
+
+    def test_edited_text_updates_the_item(self):
+        self.run_main((catalog(vuln(1000, dueDate="2027-01-31")), LATER))
+        self.assertIn(b"2027-01-31", self.files()["ransomware.xml"])
+        self.assertEqual(json.loads(self.files()["state.json"])["last_modified"], LATER)
+
+    def test_bad_catalog_or_state_leaves_files_alone(self):
+        before = self.files()
+        with self.assertRaises(ValueError):
+            self.run_main((catalog(vuln(1000)) | {"count": 9}, LATER))
+        self.assertEqual(self.files(), before)
+        pathlib.Path("state.json").write_text("{oops")
+        before = self.files()
+        with self.assertRaises(ValueError):
+            self.run_main((catalog(vuln(1000)), LATER))
+        self.assertEqual(self.files(), before)
+        pathlib.Path("state.json").unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.run_main((catalog(vuln(1000)), LATER))

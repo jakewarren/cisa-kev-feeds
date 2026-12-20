@@ -1,10 +1,16 @@
+import gzip
 import html
+import json
+import pathlib
 import re
+import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from email.utils import format_datetime, parsedate_to_datetime
 
 CATALOG_URL = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+DATA_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 # shortcut: if one CISA update flags more than this, the extras never appear; raise it if that happens
 MAX_ITEMS = 25
 
@@ -62,3 +68,44 @@ def build(catalog, modified, flagged):
         # ElementTree does not strip control characters that XML forbids
         feeds[name] = re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", b"", xml)
     return new_flagged, feeds
+
+
+def fetch(modified):
+    request = urllib.request.Request(DATA_URL, headers={"Accept-Encoding": "gzip"})
+    if modified:
+        request.add_header("If-Modified-Since", modified)
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            body = response.read()
+            if response.headers.get("Content-Encoding") == "gzip":
+                body = gzip.decompress(body)
+            return json.loads(body), response.headers["Last-Modified"]
+    except urllib.error.HTTPError as error:
+        if error.code == 304:
+            return None
+        raise
+
+
+def main():
+    state_file = pathlib.Path("state.json")
+    state = json.loads(state_file.read_text())
+    fetched = fetch(state["last_modified"])
+    if fetched is None:
+        print("not modified")
+        return
+    catalog, modified = fetched
+    flagged, feeds = build(catalog, modified, state["flagged"])
+    files = {f"{name}.xml": xml for name, xml in feeds.items()}
+    changed = flagged != state["flagged"] or any(
+        not pathlib.Path(n).exists() or pathlib.Path(n).read_bytes() != xml for n, xml in files.items())
+    if not changed:
+        print("no feed changes")
+        return
+    for name, xml in files.items():
+        pathlib.Path(name).write_bytes(xml)
+    state_file.write_text(json.dumps({"last_modified": modified, "flagged": flagged}, indent=2) + "\n")
+    print("feeds updated")
+
+
+if __name__ == "__main__":
+    main()
