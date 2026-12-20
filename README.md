@@ -2,7 +2,9 @@
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://github.com/jakewarren/cisa-kev-feeds/blob/main/LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=shields)](https://makeapullrequest.com)
+
 [![Forensic triage RSS](https://img.shields.io/badge/rss-forensic%20triage-F88900?style=for-the-badge&logo=rss&logoColor=white)](https://jakewarren.github.io/cisa-kev-feeds/forensic-triage.xml)
+
 [![Ransomware RSS](https://img.shields.io/badge/rss-ransomware-F88900?style=for-the-badge&logo=rss&logoColor=white)](https://jakewarren.github.io/cisa-kev-feeds/ransomware.xml)
 
 This project generates RSS feeds from CISA's [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog):
